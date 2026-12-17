@@ -58,13 +58,13 @@ export async function realQuests(): Promise<Quest[]> {
 export async function realRewards(): Promise<Reward[]> {
   const list = await request<ApiReward[]>("/api/rewards");
   return list.map((r) => {
-    const s = r.partner.toLowerCase();
+    const s = (r.partner ?? "").toLowerCase();
     const look: { icon: IconName; tone: Reward["tone"] } =
       s.includes("hitea") ? { icon: "cup", tone: "hitea" }
-      : s.includes("distore") ? { icon: "beauty", tone: "distore" }
-      : s.includes("panda") ? { icon: "gift", tone: "panda" }
-      : s.includes("кулик") || s.includes("kulik") ? { icon: "cake", tone: "kulikov" }
-      : { icon: "gift", tone: "hitea" };
+        : s.includes("distore") ? { icon: "beauty", tone: "distore" }
+          : s.includes("panda") ? { icon: "gift", tone: "panda" }
+            : s.includes("кулик") || s.includes("kulik") ? { icon: "cake", tone: "kulikov" }
+              : { icon: "gift", tone: "hitea" };
     return { id: r.id, partner: r.partner, category: r.description ?? "", discount: r.title, cost: r.pointsCost, ...look };
   });
 }
